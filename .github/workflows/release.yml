@@ -1,0 +1,14 @@
+name: Release
+on:
+  workflow_dispatch: 
+    inputs:
+      version:
+        description: "Version tag, e.g. v1.0.0"
+        required: true
+jobs:
+  release:
+    permissions: 
+      contents: write
+    uses: ./.github/workflows/reusable-release.yml
+    with:
+      version: ${{ inputs.version }}
